@@ -4,6 +4,8 @@ import dao.UsuarioDAO;
 import modelo.Usuario;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 public class RegistroForm extends JFrame {
     private JTextField txtNombre, txtDni, txtTelefono, txtEmail;
@@ -17,6 +19,25 @@ public class RegistroForm extends JFrame {
         this.loginForm = loginForm;
         usuarioDAO = new UsuarioDAO();
         inicializarComponentes();
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                volverALogin();
+            }
+            @Override
+            public void windowClosed(WindowEvent e) {
+                volverALogin();
+            }
+        });
+    }
+
+    private void volverALogin() {
+        if (loginForm != null) {
+            loginForm.setVisible(true);
+        }
+        // Opcional: dispose() de esta ventana ya se hizo, pero si llamas a dispose()
+        // desde el botón, el evento windowClosed se dispara igual.
     }
 
     private void inicializarComponentes() {
